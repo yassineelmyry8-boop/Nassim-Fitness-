@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - NassimFitness</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+    <div class="container text-center" style="background-image: url('../assets/img/loginbg.png'); padding: 40px; border-radius: 8px;">
+        <h1 class="text-white mb-4">Connexion - NassimFitness</h1>
+        
+        <!-- Message Display -->
+        <div id="message" class="alert" style="display: none;"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="form-group mx-auto" style="max-width: 400px; background: rgba(255, 255, 255, 0.8); padding: 20px; border-radius: 8px;">
+            <h2 class="mb-4">Se connecter</h2>
+            <input type="email" id="loginEmail" class="form-control mb-3" placeholder="Email" required>
+            <input type="password" id="loginPassword" class="form-control mb-3" placeholder="Mot de passe" required>
+            <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+        </form>
+
+        <!-- Link to Signup Page -->
+        <p class="mt-4 text-white">
+            Pas encore de compte ? <a href="signup.html" class="text-primary font-weight-bold">Créer un compte</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const response = await fetch('http://localhost/NassimFitness/api/auth.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'login', email, password })
+            });
+
+            const result = await response.json();
+            const messageDiv = document.getElementById('message');
+
+            if (result.error) {
+                showMessage(result.error, 'error');
+            } else {
+                showMessage(result.message, 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.php';
+                }, 2000);
+            }
+        });
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.style.display = 'block';
+            messageDiv.textContent = message;
+
+            if (type === 'success') {
+                messageDiv.className = 'alert alert-success';
+            } else if (type === 'error') {
+                messageDiv.className = 'alert alert-danger';
+            }
+
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

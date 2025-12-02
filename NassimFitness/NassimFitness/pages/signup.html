@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - NassimFitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center">
+    <div class="container mx-auto max-w-md bg-white shadow-lg rounded-lg p-8">
+        <!-- Header -->
+        <h1 class="text-2xl font-extrabold text-blue-600 text-center mb-6">Inscription - NassimFitness</h1>
+        
+        <!-- Message Display -->
+        <div id="message" class="text-center text-sm font-medium" style="display: none;"></div>
+        
+        <!-- Form -->
+        <form id="signupForm" class="space-y-4">
+            <h2 class="text-xl font-semibold text-gray-800 text-center">Créer un compte</h2>
+            
+            <input type="text" id="name" placeholder="Nom" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <input type="email" id="email" placeholder="Email" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <input type="password" id="password" placeholder="Mot de passe" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <input type="text" id="phone" placeholder="Téléphone" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <input type="number" id="age" placeholder="Âge" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <select id="gender" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="" disabled selected>Sélectionnez le genre</option>
+                <option value="Male">Homme</option>
+                <option value="Female">Femme</option>
+            </select>
+            
+            <input type="number" id="weight" placeholder="Poids (kg)" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <input type="number" id="height" placeholder="Taille (cm)" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            
+            <select id="goal" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="" disabled selected>Sélectionnez votre objectif</option>
+                <option value="lose weight">Perdre du poids</option>
+                <option value="gain weight">Gagner du poids</option>
+            </select>
+            
+            <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg shadow hover:bg-blue-700 transition">S'inscrire</button>
+        </form>
+        
+        <!-- Link to Login -->
+        <p class="text-center text-gray-600 mt-4">
+            Déjà un compte ? <a href="login.html" class="text-blue-500 font-medium hover:underline">Connectez-vous</a>
+        </p>
+    </div>
+
+    <script>
+        // Gérer l'inscription avec les champs nécessaires
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const phone = document.getElementById('phone').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value;
+            const goal = document.getElementById('goal').value;
+
+            const response = await fetch('http://localhost/NassimFitness/api/auth.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    action: 'signup', 
+                    name, 
+                    email, 
+                    password, 
+                    phone, 
+                    age, 
+                    gender, 
+                    weight, 
+                    height, 
+                    goal 
+                })
+            });
+
+            const result = await response.json();
+            const messageDiv = document.getElementById('message');
+            if (result.error) {
+                messageDiv.textContent = result.error;
+                messageDiv.style.color = 'red';
+            } else {
+                messageDiv.textContent = result.message;
+                messageDiv.style.color = 'green';
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }
+            messageDiv.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nassim Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-black text-white py-4 shadow-lg">
+      <div class="container mx-auto px-6 flex justify-between items-center">
+        <h2 class="font-bold text-[#ea580c] text-2xl">Nassim<span class="bg-[#ea580c] text-white px-2 rounded-md">Fitness</span></h2>
+        <nav>
+          <a href="pages/login.html" class="px-4 py-2 bg-white text-black rounded-md shadow-md hover:bg-gray-100 transition">Login</a>
+          <a href="pages/signup.html" class="px-4 py-2 bg-[#ea580c] text-black rounded-md shadow-md hover:bg-gray-100 transition">Sign Up</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="flex-1 flex items-center justify-center bg-gray-300">
+      <div class="text-center px-6 max-w-3xl pt-10 pb-10">
+        <h2 class="text-4xl font-extrabold text-gray-800 mb-4">
+          Welcome to Nassim Fitness!
+        </h2>
+        <p class="text-lg text-gray-600 mb-8">
+          Take control of your fitness journey with tools to manage your daily tasks, create nutrition guides, design personalized workout plans, and track your progress effectively.
+        </p>
+        <div class="flex justify-center space-x-4">
+          <a href="pages/login.html" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 transition">Get Started</a>
+          <a href="pages/signup.html" class="px-6 py-3 bg-gray-200 text-blue-600 rounded-lg shadow-md hover:bg-gray-300 transition">Sign Up</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="bg-white py-16">
+        <div class="container mx-auto px-6 pt-10 pb-10">
+          <h3 class="text-3xl font-bold text-gray-800 text-center mb-12">What You Can Do</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl">
+                <i class="fas fa-tasks"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-gray-800 mt-4">Task Management</h4>
+              <p class="text-gray-600">Plan and organize your daily tasks to stay disciplined and focused on your goals.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-gray-800 mt-4">Nutrition Guide</h4>
+              <p class="text-gray-600">Track your daily meals, calculate macros, and maintain a healthy diet.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl">
+                <i class="fas fa-dumbbell"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-gray-800 mt-4">Workout Plans</h4>
+              <p class="text-gray-600">Design customized workout plans and keep track of your exercise routines.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-2xl">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-gray-800 mt-4">Track Progress</h4>
+              <p class="text-gray-600">Monitor your progress with detailed stats and achieve your fitness goals.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    <!-- Footer -->
+    <footer class="bg-black text-white py-6">
+      <div class="container mx-auto px-6 text-center">
+        <p class="text-sm">&copy; 2025 Nassim Fitness. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

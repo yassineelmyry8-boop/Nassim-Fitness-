@@ -1,0 +1,160 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body and Layout */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* Main Title */
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Form container */
+form {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    width: 300px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading inside forms */
+form h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Submit and Buttons */
+button, input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Logout button styling */
+#logoutButton {
+    width: 100%;
+    padding: 12px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    display: none; /* Hidden by default, shown after login */
+}
+
+#logoutButton:hover {
+    background-color: #c82333;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    form {
+        width: 90%;
+        padding: 15px;
+    }
+}
+
+/* Center the page content */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Link styling */
+a {
+    text-align: center;
+    display: block;
+    margin-top: 15px;
+    color: #007BFF;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+  
+}
+
+/* General Alert Styles */
+.alert {
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    border: 1px solid transparent;
+    color: white;
+    display: inline-block; /* Adjusts to content size */
+    width: auto; /* Can be adjusted to fit container */
+    text-align: center;
+  }
+  
+  /* Success Alert */
+  .alert-success {
+    background-color: #4CAF50; /* Green */
+    border-color: #45a049;
+  }
+  
+  /* Error Alert */
+  .alert-danger {
+    background-color: #f44336; /* Red */
+    border-color: #d32f2f;
+  }
+  
+  /* Warning Alert */
+  .alert-warning {
+    background-color: #ff9800; /* Orange */
+    border-color: #fb8c00;
+  }
+  
+  /* Information Alert */
+  .alert-info {
+    background-color: #2196F3; /* Blue */
+    border-color: #1e88e5;
+  }
+  
